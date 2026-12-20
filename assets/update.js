@@ -36,10 +36,10 @@ CTFd.plugin.run((_CTFd) => {
             hasCoords ? 13 : 2
         );
 
-        // Define base layers
-        const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        // Define base layers — Voyager tiles prefer English labels
+        const osmLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
             maxZoom: 19,
-            attribution: '© OpenStreetMap contributors'
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
         });
 
         const esriWorldImagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -57,13 +57,15 @@ CTFd.plugin.run((_CTFd) => {
         };
         L.control.layers(baseLayers).addTo(map);
 
-        // Add geocoder control
-        // Coordonnées saisies (décimal, DMS, DMM, N/S/E/W) => point exact ;
-        // sinon recherche de lieu via Nominatim.
+        // Add geocoder control — prefer English results
         const geocoder = L.Control.geocoder({
             defaultMarkGeocode: false,
             geocoder: L.Control.Geocoder.latLng({
-                next: L.Control.Geocoder.nominatim(),
+                next: L.Control.Geocoder.nominatim({
+                    geocodingQueryParams: {
+                        "accept-language": "en",
+                    },
+                }),
             }),
         }).addTo(map);
 
