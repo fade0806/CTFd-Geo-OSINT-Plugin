@@ -73,10 +73,10 @@ CTFd.plugin.run((_CTFd) => {
           worldCopyJump: true,
         });
 
-        // Define base layers
-        const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        // Define base layers — Voyager tiles prefer English labels
+        const osmLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
           maxZoom: 19,
-          attribution: "© OpenStreetMap contributors",
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         });
 
         const esriWorldImagery = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
@@ -97,10 +97,13 @@ CTFd.plugin.run((_CTFd) => {
 
         const geocoder = L.Control.geocoder({
           defaultMarkGeocode: false,
-          // Si la saisie ressemble à des coordonnées (décimal, DMS, DMM, N/S/E/W),
-          // on place le marqueur sur le point exact ; sinon on délègue à Nominatim.
+          // Prefer English results from Nominatim
           geocoder: L.Control.Geocoder.latLng({
-            next: L.Control.Geocoder.nominatim(),
+            next: L.Control.Geocoder.nominatim({
+              geocodingQueryParams: {
+                "accept-language": "en",
+              },
+            }),
           }),
         }).addTo(mapInstance);
 
