@@ -1,8 +1,10 @@
-# CTFd Geo Challenges
+# CTFd Geo Plugin
 
-One CTFd challenge type for location puzzles. The admin chooses static or dynamic scoring on each challenge, and whether players may type coordinates. Map click and the search box are always available.
+A single CTFd challenge type for location-based puzzles. Admins can choose static or dynamic scoring per challenge, and control whether players may type coordinates. Map click and the search box are always available.
 
-This build combines the fixed-value `geo` type and the `geo_dynamic` type from [RST-Group/geo_challenges](https://github.com/RST-Group/geo_challenges) (`feat/dynamic-geo`) into a single `geo` type. The original plugin was developed for [Oscar Zulu](https://oscarzulu.org).
+Place names on the map and search results prefer English. The answer location (point or polygon) is never sent to players.
+
+This plugin unifies the fixed-value `geo` type and the earlier dynamic scoring type into one `geo` challenge. Originally developed for [Oscar Zulu](https://oscarzulu.org).
 
 ## Features
 
@@ -16,6 +18,7 @@ This build combines the fixed-value `geo` type and the `geo_dynamic` type from [
 - Player input:
   - Map click and the search box are always on
   - **Allow typed coordinates** can be turned off, which hides the latitude and longitude boxes
+- English place names on the map and in search results
 - The target coordinates and polygon are never sent to the player
 - The blue circle drawn around a guess shows the tolerance radius. It is not the answer location
 
